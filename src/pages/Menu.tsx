@@ -1,68 +1,60 @@
-import {
-  IonButton,
-  IonIcon,
-  IonContent,
-  IonHeader,
-  IonItem,
-  IonMenu,
-  IonMenuToggle,
-  IonPage,
-  IonRouterOutlet,
-  IonSplitPane,
-  IonTitle,
-  IonToolbar
-} from "@ionic/react";
-
-import { Redirect, Route } from "react-router-dom"; // ✅ FIXED
-import { homeOutline, logOutOutline } from "ionicons/icons";
+import { IonButton, IonButtons,IonIcon, IonContent, IonHeader, IonItem, IonMenu, IonMenuButton, IonMenuToggle, IonPage, IonRouterOutlet, IonSplitPane, IonTitle, IonToolbar, useIonRouter } from "@ionic/react";
+import { Redirect, Route } from "react-router";
+import {homeOutline, logOutOutline} from "ionicons/icons";
 import Home from "./Home";
 
 const Menu: React.FC = () => {
 
-  const path = [
-    { name: 'Home', url: '/app/home', icon: homeOutline }
-  ];
-
-  return (
+    const path = [
+        {name : 'Home' , url:'/app/home', icon:homeOutline}
+    ]
+    
+      
+    
+   return(
     <IonPage>
-      <IonSplitPane contentId="main">
-
+       <IonSplitPane contentId="main">
         <IonMenu contentId="main">
-          <IonHeader>
-            <IonToolbar>
-              <IonTitle>Menu</IonTitle>
-            </IonToolbar>
-          </IonHeader>
 
-          <IonContent>
+            <IonHeader>               
+                <IonToolbar>
+                    <IonTitle>
+                        Menu
+                    </IonTitle>
+                </IonToolbar>
+            </IonHeader>
 
-            {path.map((item, index) => (
-              <IonMenuToggle key={index} autoHide={false}>
-                <IonItem routerLink={item.url} routerDirection="forward">
-                  <IonIcon icon={item.icon} slot="start" />
-                  {item.name} {/* ✅ FIXED TEXT POSITION */}
-                </IonItem>
-              </IonMenuToggle>
-            ))}
+            <IonContent>
 
-            <IonButton routerLink="/" routerDirection="back" expand="full">
-              <IonIcon icon={logOutOutline} slot="start" />
-              Logout
-            </IonButton>
+                {path.map((item,index) => (
+                    <IonMenuToggle key={index}>
+                        <IonItem routerLink={item.url} routerDirection="forward">
+                            <IonIcon icon={item.icon} slot="start">
+                             {item.name}
+                            </IonIcon>
+                        </IonItem>
+                    </IonMenuToggle>
+                ))}
+                <IonButton routerLink="/" routerDirection="back" expand= "full">
+                <IonIcon icon={logOutOutline} slot= "start" ></IonIcon>
+                Logout
+                </IonButton>
 
-          </IonContent>
+            </IonContent>
         </IonMenu>
 
         <IonRouterOutlet id="main">
-          <Route exact path="/app/home" component={Home} /> {}
-          <Route exact path="/app">
-            <Redirect to="/app/home" /> {}
-          </Route>
+            <Route exact path="/app/Home" component ={Home}/>
+            <Route exact path="/app">
+                 <Redirect to="/app/Home" />
+            </Route>
+
         </IonRouterOutlet>
 
-      </IonSplitPane>
+       </IonSplitPane>
     </IonPage>
-  );
-};
 
+   );
+
+};
 export default Menu;

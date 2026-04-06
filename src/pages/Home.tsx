@@ -1,25 +1,19 @@
+import { IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import './Home.css';
+
+import React, { useState, useRef } from 'react';
 import {
-  IonContent,
-  IonHeader,
-  IonMenuButton,
-  IonPage,
-  IonTitle,
-  IonToolbar,
   IonButtons,
   IonButton,
   IonModal,
   IonItem,
-  IonInput
+  IonInput,
 } from '@ionic/react';
 
-import './Home.css';
-
-import React, { useState, useRef } from 'react';
 import { OverlayEventDetail } from '@ionic/core/components';
 
 const Home: React.FC = () => {
   const [message, setMessage] = useState('');
-
   const modal = useRef<HTMLIonModalElement>(null);
   const input = useRef<HTMLIonInputElement>(null);
 
@@ -30,56 +24,54 @@ const Home: React.FC = () => {
     }
   };
 
-  const confirm = async () => {
-    const inputEl = await input.current?.getInputElement();
-    const name = inputEl?.value;
-
+  const confirm = () => {
+    const name = input.current?.value;
     if (name) {
       setMessage(`Hello, ${name}!`);
-      modal.current?.dismiss(name);
+      modal.current?.dismiss();
     }
   };
 
   return (
-    <IonPage>
+     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonButtons slot="start">
-            <IonMenuButton />
-          </IonButtons>
-          <IonTitle>Home</IonTitle>
+           <IonButtons>
+                    <IonMenuButton>
+                  </IonMenuButton>
+                </IonButtons>
         </IonToolbar>
       </IonHeader>
-
       <IonContent className="ion-padding">
         <IonButton id="open-modal" expand="block">
           Open
         </IonButton>
-
         <p>{message}</p>
-
-        <IonModal
-          ref={modal}
-          trigger="open-modal"
-          onWillDismiss={onWillDismiss}
-        >
+        <IonModal ref={modal} trigger="open-modal" onWillDismiss={(event: CustomEvent<OverlayEventDetail>) => onWillDismiss(event)}>
           <IonHeader>
             <IonToolbar>
               <IonButtons slot="start">
-                <IonButton onClick={() => modal.current?.dismiss()}>
-                  Cancel
-                </IonButton>
+                <IonButton onClick={() => modal.current?.dismiss()}>Cancel</IonButton>
               </IonButtons>
-
               <IonTitle>Welcome</IonTitle>
-
               <IonButtons slot="end">
-                <IonButton strong onClick={confirm}>
+                <IonButton strong={true} onClick={() => confirm()}>
                   Confirm
                 </IonButton>
               </IonButtons>
             </IonToolbar>
           </IonHeader>
+          <IonContent className="ion-padding">
+            <IonItem>
+              <IonInput
+                label="Enter your name"
+                labelPlacement="stacked"
+                ref={input}
+                type="text"
+                placeholder="Your name"
+              />
+            </IonItem>
+          </IonContent>
         </IonModal>
       </IonContent>
     </IonPage>
