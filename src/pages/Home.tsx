@@ -1,81 +1,48 @@
-import { IonContent, IonHeader, IonMenuButton, IonPage, IonTitle, IonToolbar } from '@ionic/react';
-import './Home.css';
-
-import React, { useState, useRef } from 'react';
-import {
-  IonButtons,
-  IonButton,
-  IonModal,
-  IonItem,
-  IonInput,
-} from '@ionic/react';
-
-import { OverlayEventDetail } from '@ionic/core/components';
+import { IonIcon, IonLabel, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs, IonTitle, IonToolbar } from "@ionic/react";
+import { IonReactRouter } from "@ionic/react-router";
+import { Redirect, Route } from "react-router";
+import Feed from "./Home-tabs/Feed";
+import Favorites from "./Home-tabs/Favorites";
+import Search from "./Home-tabs/Search";
+import { bookOutline, search, star } from "ionicons/icons";
 
 const Home: React.FC = () => {
-  const [message, setMessage] = useState('');
-  const modal = useRef<HTMLIonModalElement>(null);
-  const input = useRef<HTMLIonInputElement>(null);
 
-  const onWillDismiss = (event: CustomEvent<OverlayEventDetail>) => {
-    const { data } = event.detail;
-    if (data) {
-      setMessage(`Hello, ${data}!`);
-    }
-  };
+    const tabs = [
+      {name:'Feed',tab:'feed',url:'/app/home/feed',icon:bookOutline},
+      {name:'Search',tab:'search',url:'/app/home/search',icon:search},
+      {name:'Favorites',tab:'favorites',url:'/app/home/favorites',icon:star},
+    ]
 
-  const confirm = () => {
-    const name = input.current?.value;
-    if (name) {
-      setMessage(`Hello, ${name}!`);
-      modal.current?.dismiss();
-    }
-  };
+   return (
+      <IonReactRouter>
+        <IonTabs>
+        <IonTabBar slot="bottom">
+          <IonToolbar>
+            <IonTitle>Tabs</IonTitle>
+          </IonToolbar>
+          {/**/}
+           {tabs.map((item, index) =>(
+                        <IonTabButton key={index} tab={item.tab} href={item.url}>
+                          <IonIcon icon={item.icon} />
+                          <IonLabel>{item.name}</IonLabel>
+                          </IonTabButton>
+                           
+                      ))}
+        </IonTabBar>
 
-  return (
-     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-           <IonButtons>
-                    <IonMenuButton>
-                  </IonMenuButton>
-                </IonButtons>
-        </IonToolbar>
-      </IonHeader>
-      <IonContent className="ion-padding">
-        <IonButton id="open-modal" expand="block">
-          Open
-        </IonButton>
-        <p>{message}</p>
-        <IonModal ref={modal} trigger="open-modal" onWillDismiss={(event: CustomEvent<OverlayEventDetail>) => onWillDismiss(event)}>
-          <IonHeader>
-            <IonToolbar>
-              <IonButtons slot="start">
-                <IonButton onClick={() => modal.current?.dismiss()}>Cancel</IonButton>
-              </IonButtons>
-              <IonTitle>Welcome</IonTitle>
-              <IonButtons slot="end">
-                <IonButton strong={true} onClick={() => confirm()}>
-                  Confirm
-                </IonButton>
-              </IonButtons>
-            </IonToolbar>
-          </IonHeader>
-          <IonContent className="ion-padding">
-            <IonItem>
-              <IonInput
-                label="Enter your name"
-                labelPlacement="stacked"
-                ref={input}
-                type="text"
-                placeholder="Your name"
-              />
-            </IonItem>
-          </IonContent>
-        </IonModal>
-      </IonContent>
-    </IonPage>
-  );
+        <IonRouterOutlet>
+           <Route exact path="/app/home/feed" component={Feed} />
+            <Route exact path="/app/home">
+             <Redirect to="/app/home/feed" />
+             </Route>
+              <Route exact path="/app/home/search" component={Search} />
+                <Route exact path="/app/home/favorites" component={Favorites} />
+        </IonRouterOutlet>
+        </IonTabs>
+      </IonReactRouter>   
+   );
+
 };
 
 export default Home;
