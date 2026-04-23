@@ -5,11 +5,11 @@ import { useState } from 'react';
 const Search: React.FC = () =>{
  
     const data = [
-    'Pokémon Yellow',
+    'Pokémon Yellowm',
     'Mega Man X',
     'The Legend of Zelda',
     'Pac-Man',
-    'Super Mario World',
+    'Hong KongSuper Mario World',
     'Istanbul',
     'London',
     'Madrid',
